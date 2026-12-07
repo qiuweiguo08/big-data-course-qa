@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f2">
+<title>大数据智能分析理论与方法 · 课程答疑助手</title>
+<style>
+* { box-sizing: border-box; }
+:root { color-scheme: light; --ink:#193329; --muted:#52645a; --green:#235c46; --line:#dce5dc; --paper:#fff; --mist:#f5f7f2; }
+body { margin:0; color:var(--ink); background:var(--mist); font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+button,textarea { font:inherit; }
+button { cursor:pointer; }
+button:focus-visible,textarea:focus-visible { outline:3px solid #769956; outline-offset:3px; }
+.top { border-bottom:1px solid var(--line); background:#fff; }
+.top-inner { max-width:1220px; margin:auto; padding:18px 32px; display:flex; align-items:center; gap:12px; }
+.logo,.avatar { display:grid; place-items:center; color:#fff; background:var(--green); flex:none; }
+.logo { width:36px; height:36px; border-radius:10px; font-weight:800; letter-spacing:-2px; font-size:19px; }
+.brand { font-weight:750; }
+.status { margin-left:auto; border:1px solid var(--line); padding:2px 10px; border-radius:30px; color:var(--muted); font-size:13px; white-space:nowrap; }
+main { max-width:1220px; margin:auto; padding:37px 32px 40px; }
+h1,h2,h3,p { margin:0; }
+h1 { font-size:clamp(30px,4vw,45px); letter-spacing:-.055em; line-height:1.2; margin-bottom:10px; }
+.intro { color:var(--muted); }
+.grid { display:grid; grid-template-columns:minmax(0,1fr) 315px; gap:22px; align-items:start; margin-top:26px; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 5px 22px #1c382507; }
+.head { display:flex; align-items:center; gap:10px; padding:14px 20px; border-bottom:1px solid var(--line); }
+h2 { font-size:17px; }
+.reset { margin-left:auto; border:0; background:transparent; color:var(--green); border-radius:6px; padding:3px 5px; font-size:14px; }
+.reset:hover { background:#edf3eb; }
+.log { height:385px; overflow:auto; overscroll-behavior:contain; padding:22px 20px; display:flex; flex-direction:column; gap:19px; }
+.message { display:flex; gap:10px; align-items:flex-start; }
+.avatar { width:33px; height:33px; border-radius:9px; margin-top:2px; font-size:13px; font-weight:750; }
+.bubble { border-radius:5px 14px 14px 14px; padding:12px 15px; background:#f1f5ee; max-width:92%; min-width:0; overflow-wrap:anywhere; white-space:pre-wrap; }
+.student { justify-content:flex-end; }
+.student .bubble { background:#e1eddf; border-radius:14px 5px 14px 14px; max-width:88%; }
+.feedback { white-space:normal; }
+.feedback > div + div { margin-top:8px; }
+.feedback strong { color:#22533f; display:block; }
+.references { border-top:1px solid #d8e4d9; margin-top:11px; padding-top:8px; font-size:14px; color:var(--muted); }
+.references ul { padding-left:20px; margin:3px 0 0; }
+.send:disabled { opacity:.6; cursor:wait; }
+.composer { border-top:1px solid var(--line); padding:13px 20px 16px; }
+.quick { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.chip { color:var(--green); background:#fff; border:1px solid #d8e4d9; border-radius:40px; padding:4px 10px; font-size:14px; }
+.chip:hover { background:#eef4eb; }
+.input { display:flex; align-items:flex-end; gap:10px; border:1px solid #cddbd0; border-radius:12px; padding:8px; }
+textarea { width:100%; min-width:0; border:0; color:var(--ink); resize:vertical; min-height:44px; max-height:150px; padding:8px 7px; background:transparent; }
+textarea:focus { outline:none; }
+.input:focus-within { outline:2px solid #7aa68c; }
+.send { color:#fff; background:var(--green); border:0; border-radius:8px; padding:8px 15px; font-weight:650; white-space:nowrap; }
+.send:hover { background:#184a37; }
+.note { white-space:normal; color:var(--muted); font-size:13px; margin-top:8px; }
+.side { display:grid; gap:14px; }
+.practice { padding:17px; }
+.practice h2 { font-size:19px; }
+.practice p { font-size:14px; color:var(--muted); margin:6px 0 10px; }
+.example-title { color:var(--green); font-size:15px; margin-top:8px; }
+.plot { display:block; width:100%; height:auto; border-radius:11px; background:#f0f5ed; }
+.legend { display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; color:var(--muted); font-size:13px; }
+.dot { display:inline-block; width:9px; height:9px; margin-right:5px; border-radius:50%; background:#257150; }
+.dot.orange { background:#ab582b; }
+.dot.query { background:#fff; border:2px solid #23392f; }
+details { border-top:1px solid var(--line); margin-top:12px; padding-top:10px; font-size:14px; }
+summary { cursor:pointer; color:var(--green); }
+table { border-collapse:collapse; width:100%; margin-top:6px; }
+th,td { text-align:left; padding:3px 2px; border-bottom:1px solid #eff3ec; font-weight:normal; }
+th { font-weight:650; }
+.reading { padding:15px 17px; }
+.reading ul { padding:0 0 0 20px; margin:6px 0 0; color:var(--muted); font-size:14px; }
+@media(max-width:790px) { main { padding:26px 16px; } .top-inner { padding:13px 16px; } .grid { grid-template-columns:1fr; gap:14px; margin-top:18px; } .plot { max-width:300px; } .log { height:350px; } .head,.composer,.log { padding-left:13px; padding-right:13px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><span class="logo" aria-hidden="true">k·</span><span class="brand">大数据智能分析理论与方法</span></div></header>
+<main>
+  <h1>课程答疑助手</h1>
+  <p class="intro">提问课程概念、算法和课件内容，或提交解题步骤查看反馈与复习建议。</p>
+  <div class="grid">
+    <section class="card" aria-labelledby="chat-title">
+      <div class="head"><h2 id="chat-title">课程对话</h2><button class="reset" type="button" id="reset">清空对话</button></div>
+      <div class="log" id="log" role="log" aria-label="对话记录" aria-live="polite"></div>
+      <form class="composer" id="form">
+        <div class="quick"><button class="chip" type="button" data-question="PCA 怎样选主成分？">PCA 怎样选主成分？</button><button class="chip" type="button" data-question="协同过滤和基于内容的推荐有什么区别？">推荐系统怎么选方法？</button><button class="chip" type="button" id="sample">试试 KNN 练习</button></div>
+        <div class="input"><textarea id="entry" aria-label="输入课程问题或解题步骤" rows="1" maxlength="1600" placeholder="输入问题，或粘贴你的解题步骤…"></textarea><button class="send" type="submit">发送</button></div>
+        <div class="note" id="note" role="status">依据课程资料检索答疑。需要核对算式时，请贴上完整步骤。</div>
+      </form>
+    </section>
+    <aside class="side" aria-label="练习资料">
+      <section class="card practice">
+        <h2>课堂练习示例</h2>
+        <h3 class="example-title">KNN 分类</h3>
+        <p>取 k = 3，用欧氏距离预测待分类点 Q(3, 3) 的类别。</p>
+        <canvas class="plot" id="plot" width="560" height="338" role="img" aria-label="散点图。训练点的坐标和类别可在下方查看。"></canvas>
+        <div class="legend"><span><i class="dot"></i>A 类</span><span><i class="dot orange"></i>B 类</span><span><i class="dot query"></i>待分类</span></div>
+        <details><summary>查看训练点坐标</summary><table aria-label="训练点坐标"><thead><tr><th>训练点</th><th>坐标</th><th>类别</th></tr></thead><tbody><tr><td>A1</td><td>(2, 3)</td><td>A</td></tr><tr><td>A2</td><td>(2, 2)</td><td>A</td></tr><tr><td>B1</td><td>(4, 2)</td><td>B</td></tr><tr><td>B2</td><td>(5, 3)</td><td>B</td></tr></tbody></table></details>
+      </section>
+      <section class="card reading"><h2>课程知识范围</h2><ul><li>数据预处理、降维与特征选择</li><li>分类、集成学习、关联规则与聚类</li><li>深度学习、推荐技术与商业分析</li></ul></section>
+    </aside>
+  </div>
+</main>
+<script>
+const SLIDE_TITLES = [[0,16,"SECTION"],[0,17,"大数据技术的时代背景"],[0,18,"信息技术的发展历程"],[0,19,"第三次信息化浪潮"],[0,20,"信息爆炸的直观体验"],[0,21,"信息爆炸的直观体验"],[0,22,"信息爆炸的直观体验"],[0,23,"大数据的定义"],[0,24,"大数据的定义 · 4V 特征"],[0,25,"特征一 · 数据量大（Volume）"],[0,26,"特征二 · 数据类型繁多（Variety）"],[0,27,"特征三 · 速度快（Velocity）"],[0,28,"特征四 · 价值密度低（Value）"],[0,30,"大数据技术发展历程 · 概念的形成"],[0,31,"大数据技术发展历程 · 大事记"],[0,32,"大数据技术发展历程 · 技术演进"],[0,33,"大数据技术发展历程 · 三个阶段"],[0,34,"大数据与人工智能的论文发表"],[0,35,"管理学领域的大数据论文"],[0,36,"大数据与人工智能的投资规模"],[0,37,"大数据与人工智能的就业机会 · 技能需求"],[0,38,"大数据与人工智能的就业机会 · 薪酬"],[0,39,"我国的大数据技术发展"],[0,40,"政府引导：“东数西算”工程"],[0,41,"企业引导的大数据技术发展"],[0,42,"学者风采：王坚 —— 中国云计算奠基人【课程思政】"],[0,43,"企业案例：科大讯飞"],[0,44,"企业案例：科大讯飞（续）"],[0,45,"数据分析的智能化"],[0,46,"数据分析的智能化发展"],[0,47,"数据（Data）"],[0,48,"信息（Information）"],[0,49,"知识（Knowledge）"],[0,50,"智慧（Wisdom）"],[0,51,"大数据智能分析实例 · 《点球成金》"],[0,52,"大数据智能分析实例 · 《点球成金》片段"],[0,53,"大数据智能分析实例 · 谷歌流感预测"],[0,54,"大数据智能分析实例 · 《纸牌屋》"],[0,55,"大数据智能分析实例 · 云上水电"],[0,56,"大数据智能分析就在你身边"],[0,57,"大数据智能分析实例 · 高德导航"],[0,58,"大数据智能分析的价值 · 分析的阶梯"],[0,59,"大数据智能分析的价值 · 科研四范式"],[0,60,"大数据智能分析的价值 · 三个转变"],[0,61,"大数据智能分析面临的挑战"],[0,62,"本课程内容概述"],[0,63,"第1篇 数据基础与预处理概述"],[0,64,"第2篇 数据提炼与优化概述"],[0,65,"第3篇 分类技术与决策应用概述"],[0,66,"决策树"],[0,67,"K 近邻学习"],[0,68,"支持向量机"],[0,69,"贝叶斯学习"],[0,70,"第4篇 用户行为挖掘与分析概述"],[0,71,"集成学习"],[0,72,"关联分析"],[0,74,"第5篇 智能学习与分析概述"],[0,75,"一个神经元的单层感知机"],[0,76,"深而大的深度神经网络"],[0,77,"第6篇 推荐技术与实践概述"],[0,78,"基于内容的推荐流程"],[0,79,"基于协同过滤的推荐"],[0,80,"第7篇 商业分析方法与实践概述"],[0,81,"大数据分析有意思的小应用"],[0,82,"欢迎提问与交流"],[1,1,"中国科学技术大学管理学院 · 2026"],[1,2,"学习目标"],[1,3,"本篇目录"],[1,4,"你的手机今天已经产生了哪些数据？"],[1,5,"数据预处理的目的"],[1,6,"数据预处理的目的"],[1,7,"数据预处理的目的"],[1,8,"数据预处理的目的"],[1,9,"数据不完整"],[1,10,"数据不完整"],[1,11,"收集的数据类型无法直接分析"],[1,12,"收集的数据类型无法直接分析"],[1,13,"收集的数据类型无法直接分析"],[1,14,"收集的数据类型无法直接分析"],[1,15,"收集的数据类型无法直接分析"],[1,16,"收集的数据类型无法直接分析"],[1,17,"数据预处理"],[1,18,"数据预处理"],[1,19,"数据预处理步骤"],[1,20,"数据清洗"],[1,21,"数据清洗"],[1,22,"数据科学家的时间都花在哪了？"],[1,23,"猜一猜 · 揭晓"],[1,24,"数据预处理"],[1,25,"缺失数据处理"],[1,26,"缺失数据处理"],[1,27,"缺失数据处理"],[1,28,"缺失数据处理"],[1,29,"练习题"],[1,30,"练习题"],[1,31,"异常值处理"],[1,32,"异常值处理"],[1,33,"异常值处理方法——箱型图法"],[1,34,"异常值检测——箱型图法"],[1,35,"异常数据处理"],[1,36,"噪声数据处理"],[1,37,"噪声数据处理——分箱法"],[1,38,"噪声数据处理——分箱法"],[1,39,"噪声数据处理——分箱法"],[1,40,"噪声数据处理——分箱法"],[1,41,"噪声数据处理——分箱法"],[1,42,"噪声数据处理——分箱法"],[1,43,"练习题"],[1,44,"练习题"],[1,45,"处理重复数据和数据冲突"],[1,46,"数据集成"],[1,47,"数据集成"],[1,48,"如果学校的三套数据打通了"],[1,49,"数据集成"],[1,50,"数据集成——内容集成"],[1,51,"数据集成——结构集成"],[1,52,"数据变换"],[1,53,"数据变换"],[1,54,"数据变换——数据类型变换"],[1,55,"95 分 vs 85 分，谁更优秀？"],[1,56,"举手表决 · 揭晓"],[1,57,"数据变换——数据标准化处理"],[1,58,"数据标准化处理——超立方体标准化"],[1,60,"数据标准化处理——Z-score标准化"],[1,63,"数据标准化处理——总和标准化"],[1,66,"练习题"],[1,67,"练习题"],[1,68,"数据归约"],[1,69,"数据归约"],[1,70,"剧情反转：越删越准？"],[1,71,"数据归约"],[1,72,"维度归约"],[1,73,"数量归约"],[1,74,"数量归约——参数法"],[1,75,"数量归约——参数法"],[1,76,"复习：最小二乘估计"],[1,77,"复习：最小二乘估计"],[1,78,"复习：最小二乘估计"],[1,79,"练习题"],[1,80,"练习题"],[1,81,"练习题"],[1,82,"练习题"],[1,83,"练习题"],[1,84,"练习题"],[1,85,"数量归约——参数法"],[1,86,"复习：极大似然估计"],[1,87,"复习：极大似然估计"],[1,88,"复习：极大似然估计"],[1,89,"复习：极大似然估计"],[1,90,"练习题"],[1,91,"练习题"],[1,92,"练习题"],[1,93,"数量归约——非参数法"],[1,94,"数量归约——非参数法"],[1,95,"数量归约——非参数法"],[1,96,"数据归约"],[1,97,"本篇小结"],[1,98,"思考题"],[1,99,"欢迎提问与交流"],[2,1,"中国科学技术大学管理学院 · 2026"],[2,2,"学习目标"],[2,3,"本篇目录"],[2,4,"数据降维"],[2,5,"数据降维的目的"],[2,6,"数据降维的目的"],[2,7,"数据降维的目的"],[2,8,"数据降维的目的"],[2,9,"数据降维的目的"],[2,10,"数据降维的目的"],[2,11,"数据降维的目的"],[2,12,"数据降维的目的"],[2,13,"数据降维的目的"],[2,14,"数据降维的目的"],[2,15,"数据降维的目的"],[2,16,"课堂互动｜数据降维的直观解释"],[2,17,"数据降维的目的"],[2,18,"数据降维的目的"],[2,19,"数据降维"],[2,20,"主成分分析"],[2,21,"主成分分析主要思想"],[2,22,"主成分分析主要思想"],[2,23,"主成分分析主要思想"],[2,24,"其中，表示第 j 条新坐标轴。"],[2,25,"主成分分析主要思想"],[2,26,"投影的计算"],[2,27,"主成分分析主要思想"],[2,28,"主成分分析的理论推导"],[2,29,"主成分分析公式推导"],[2,30,"主成分分析公式推导"],[2,31,"主成分分析公式推导"],[2,32,"主成分分析公式推导"],[2,33,"主成分分析主要思想"],[2,34,"主成分分析实际工作流程"],[2,35,"主成分分析"],[2,36,"主成分分析"],[2,37,"主成分分析"],[2,38,"主成分分析"],[2,39,"主成分分析的理解"],[2,40,"主成分分析法的局限性"],[2,41,"奇异值分解"],[2,42,"奇异值分解工作流程"],[2,49,"奇异值分解"],[2,50,"奇异值分解"],[2,51,"奇异值分解"],[2,52,"奇异值分解推导过程"],[2,53,"奇异值分解推导过程"],[2,54,"奇异值分解"],[2,55,"奇异值分解"],[2,56,"奇异值分解"],[2,57,"SVD与PCA的关系"],[2,58,"多维缩放"],[2,59,"多维缩放"],[2,60,"多维缩放"],[2,61,"多维缩放"],[2,62,"多维缩放"],[2,63,"多维缩放"],[2,64,"多维缩放"],[2,65,"多维缩放"],[2,66,"多维缩放"],[2,67,"多维缩放"],[2,68,"多维缩放"],[2,69,"多维缩放"],[2,70,"流形学习"],[2,71,"流形学习"],[2,72,"流形学习"],[2,73,"等度量映射"],[2,74,"等度量映射"],[2,75,"等度量映射"],[2,76,"等度量映射"],[2,77,"等度量映射"],[2,78,"等度量映射"],[2,79,"等度量映射"],[2,80,"等度量映射"],[2,81,"局部线性嵌入算法"],[2,82,"局部线性嵌入算法的思想"],[2,83,"局部线性嵌入算法思想"],[2,84,"局部线性嵌入算法思想"],[2,85,"局部线性嵌入算法"],[2,86,"局部线性嵌入算法"],[2,87,"快问快答｜一张照片是多少\"维\"？"],[2,88,"快问快答 · 揭晓"],[2,90,"特征选择"],[2,91,"特征选择的目的"],[2,92,"特征选择的目的"],[2,93,"特征选择目的"],[2,94,"特征选择目的"],[2,95,"特征选择目的"],[2,96,"举手表决｜预测期末成绩，你选哪 3 个特征？"],[2,97,"特征选择目的"],[2,98,"特征选择的目的"],[2,99,"先分清：降维 ≠ 特征选择"],[2,100,"特征选择的目的"],[2,101,"特征选择的概念"],[2,102,"特征选择的概念"],[2,103,"特征选择的概念"],[2,104,"特征选择的一般过程"],[2,105,"特征选择的一般过程"],[2,106,"特征选择的一般过程——产生过程"],[2,107,"特征选择的一般过程——产生过程"],[2,108,"特征选择的一般过程——评价函数"],[2,109,"特征选择方法介绍"],[2,110,"特征选择方法——过滤式方法"],[2,111,"特征选择方法——过滤式方法"],[2,112,"特征选择方法——过滤式方法"],[2,113,"特征选择方法——过滤式方法"],[2,114,"特征选择方法——过滤式方法"],[2,115,"特征选择方法——过滤式方法"],[2,116,"特征选择方法——过滤式方法"],[2,117,"特征选择方法——过滤式方法"],[2,118,"特征选择方法——过滤式方法"],[2,119,"特征选择方法——过滤式方法"],[2,120,"特征选择方法——过滤式方法"],[2,121,"特征选择方法——过滤式方法"],[2,122,"特征选择方法——过滤式方法"],[2,123,"特征选择方法——过滤式方法"],[2,124,"特征选择方法——过滤式方法"],[2,125,"特征选择方法——过滤式方法"],[2,126,"特征选择方法——过滤式方法"],[2,127,"特征选择方法——过滤式方法"],[2,128,"特征选择方法——过滤式方法"],[2,129,"特征选择方法——过滤式方法"],[2,130,"特征选择方法——过滤式方法"],[2,131,"特征选择方法——过滤式方法"],[2,132,"特征选择方法——过滤式方法"],[2,133,"特征选择方法——过滤式特征选择算法Relief"],[2,134,"特征选择方法——过滤式特征选择算法Relief"],[2,135,"特征选择方法——过滤式特征选择算法Relief"],[2,136,"特征选择方法——过滤式特征选择算法Relief"],[2,137,"特征选择方法——过滤式特征选择算法Relief"],[2,138,"特征选择方法——过滤式特征选择算法Relief"],[2,139,"特征选择方法——过滤式特征选择算法Relief"],[2,140,"特征选择方法——过滤式特征选择算法Relief"],[2,141,"特征选择方法——过滤式特征选择算法Relief"],[2,142,"特征选择方法——过滤式特征选择算法Relief"],[2,143,"特征选择方法——过滤式特征选择算法Relief-F"],[2,144,"特征选择方法——过滤式特征选择算法Relief-F"],[2,145,"特征选择方法——包裹式方法"],[2,146,"特征选择方法——包裹式方法"],[2,147,"特征选择方法——包裹式方法"],[2,148,"特征选择方法——包裹式方法"],[2,149,"特征选择方法——包裹式特征选择算法LVW"],[2,150,"特征选择方法——包裹式特征选择算法LVW"],[2,151,"特征选择方法——包裹式特征选择算法LVW"],[2,152,"特征选择方法——包裹式特征选择算法LVW"],[2,153,"特征选择方法——嵌入式方法"],[2,154,"特征选择方法——嵌入式方法"],[2,155,"特征选择方法——基于正则化项的嵌入式方法"],[2,156,"特征选择方法——嵌入式方法"],[2,157,"为什么要加入正则化？"],[2,158,"什么是 L1 和 L2 范数？"],[2,159,"为什么 L1 会把系数变成 0？"],[2,160,"从几何形状理解 L1 与 L2 的差别"],[2,161,"特征选择方法——嵌入式方法"],[2,162,"特征选择方法——嵌入式方法"],[2,163,"特征选择方法——嵌入式方法"],[2,164,"特征选择方法——嵌入式方法"],[2,165,"特征选择方法——嵌入式方法"],[2,166,"剧情反转｜特征加得越多，模型越好吗？"],[2,168,"本篇小结"],[2,169,"思考题"],[2,170,"欢迎提问与交流"],[3,1,"中国科学技术大学管理学院 · 2026"],[3,2,"学习目标"],[3,3,"学习目标"],[3,4,"本篇目录"],[3,5,"本篇目录"],[3,6,"分类决策导论"],[3,7,"为什么要进行分类？"],[3,8,"分类决策的目的"],[3,9,"分类决策的目的"],[3,10,"分类决策的目的"],[3,11,"举手表决｜手机相册自动分类，你信吗？"],[3,12,"决策树"],[3,13,"什么是决策树？"],[3,14,"决策树的概念"],[3,15,"决策树及相关概念"],[3,16,"决策树及相关概念"],[3,17,"决策树及相关概念"],[3,18,"决策树及相关概念"],[3,19,"决策树及相关概念"],[3,20,"决策树及相关概念"],[3,21,"if-then规则"],[3,22,"if-then规则"],[3,23,"if-then规则"],[3,24,"课堂互动｜全班共建\"奶茶决策树\""],[3,25,"决策树应用：特征选择"],[3,26,"特征选择指标构建"],[3,27,"特征选择"],[3,28,"信息增益"],[3,29,"信息增益"],[3,30,"信息增益"],[3,32,"信息增益"],[3,33,"信息增益"],[3,34,"练习题解答（1）"],[3,35,"练习题解答（2）"],[3,36,"信息增益率"],[3,37,"信息增益率"],[3,38,"信息增益率"],[3,39,"练习题解答（1）"],[3,40,"练习题解答（2）"],[3,41,"练习题解答（3）"],[3,42,"练习题解答（4）"],[3,43,"基尼系数"],[3,44,"基尼系数"],[3,45,"基尼系数"],[3,46,"练习题解答（1）"],[3,47,"练习题解答（2）"],[3,48,"练习题解答（3）"],[3,50,"公式的其他表达方式"],[3,51,"公式的其他表达方式"],[3,52,"决策树的生成算法"],[3,53,"决策树的生成"],[3,54,"ID3算法"],[3,55,"ID3算法"],[3,56,"ID3算法"],[3,57,"ID3算法"],[3,58,"ID3算法"],[3,59,"ID3算法"],[3,60,"ID3算法"],[3,61,"ID3算法"],[3,62,"ID3算法"],[3,63,"ID3算法"],[3,64,"ID3算法"],[3,65,"ID3算法"],[3,66,"ID3算法"],[3,67,"ID3算法"],[3,68,"C4.5算法"],[3,69,"C4.5算法"],[3,70,"C4.5算法"],[3,71,"C4.5算法"],[3,72,"C4.5算法"],[3,73,"C4.5算法"],[3,74,"C4.5算法"],[3,75,"C4.5算法"],[3,76,"C4.5算法"],[3,77,"C4.5算法"],[3,78,"C4.5算法"],[3,79,"C4.5算法"],[3,80,"C4.5算法"],[3,81,"C4.5算法"],[3,82,"C4.5算法"],[3,83,"C4.5算法"],[3,84,"C4.5算法"],[3,85,"C4.5算法"],[3,86,"C4.5算法"],[3,87,"C4.5算法"],[3,88,"C4.5算法"],[3,89,"C4.5算法"],[3,90,"C4.5算法"],[3,91,"CART算法"],[3,92,"CART算法"],[3,93,"CART算法"],[3,94,"CART算法"],[3,95,"CART算法"],[3,96,"CART算法"],[3,97,"CART算法"],[3,98,"CART算法"],[3,99,"CART算法"],[3,100,"CART算法"],[3,101,"CART算法"],[3,102,"CART算法"],[3,103,"CART算法"],[3,104,"CART算法"],[3,105,"CART算法"],[3,106,"CART算法"],[3,107,"CART算法"],[3,108,"ID3算法应用"],[3,109,"ID3算法"],[3,110,"ID3算法"],[3,111,"ID3算法"],[3,112,"ID3算法"],[3,113,"ID3算法"],[3,114,"C4.5算法应用"],[3,115,"C4.5算法"],[3,116,"C4.5算法"],[3,117,"C4.5算法"],[3,118,"C4.5算法"],[3,119,"C4.5算法"],[3,120,"树的剪枝"],[3,121,"树的剪枝"],[3,122,"树的剪枝"],[3,123,"树的剪枝"],[3,125,"K近邻"],[3,126,"什么是K近邻？"],[3,127,"什么是K近邻"],[3,128,"什么是K近邻"],[3,129,"什么是K近邻"],[3,130,"什么是K近邻"],[3,131,"基本概念及原理"],[3,132,"基本概念及原理"],[3,133,"基本概念及原理"],[3,134,"什么是K近邻算法？"],[3,135,"预测算法"],[3,136,"预测算法"],[3,137,"预测算法"],[3,138,"预测算法"],[3,139,"预测算法"],[3,140,"K近邻算法的三个基本要素"],[3,141,"距离度量"],[3,142,"距离度量"],[3,143,"距离度量"],[3,144,"距离度量"],[3,145,"距离度量"],[3,146,"K值的选择"],[3,147,"分类决策规则"],[3,148,"分类决策规则"],[3,149,"分类决策规则"],[3,150,"分类决策规则"],[3,151,"分类决策规则"],[3,152,"练习题"],[3,153,"练习题解答（1）"],[3,154,"练习题解答（2）"],[3,155,"K近邻算法的特点"],[3,156,"K近邻算法的改进"],[3,157,"K近邻算法的改进"],[3,158,"快速KNN算法"],[3,159,"快速KNN算法"],[3,160,"快速KNN算法"],[3,161,"快速KNN算法"],[3,162,"快速KNN算法"],[3,163,"练习题"],[3,164,"练习题解答（1）"],[3,165,"练习题解答（2）"],[3,166,"练习题解答（3）"],[3,167,"k-d树KNN算法"],[3,168,"k-d树KNN算法"],[3,169,"k-d树KNN算法"],[3,170,"k-d树KNN算法"],[3,171,"k-d树KNN算法"],[3,172,"k-d树KNN算法"],[3,173,"k-d树KNN算法"],[3,174,"k-d树KNN算法"],[3,175,"k-d树KNN算法"],[3,176,"k-d树KNN算法"],[3,177,"k-d树KNN算法"],[3,178,"练习题"],[3,179,"练习题解答"],[3,181,"支持向量机"],[3,182,"什么是支持向量机？"],[3,183,"支持向量机概述"],[3,184,"支持向量机概述"],[3,185,"支持向量机概述"],[3,186,"支持向量机概述"],[3,187,"支持向量机概述"],[3,188,"支持向量机概述"],[3,189,"支持向量机概述"],[3,190,"支持向量机概述"],[3,191,"支持向量机"],[3,192,"数据线性可分的情况——线性SVM"],[3,193,"数据线性可分的情况——线性SVM"],[3,194,"数据线性可分的情况——线性SVM"],[3,195,"数据线性可分的情况——线性SVM"],[3,196,"数据线性可分的情况——线性SVM"],[3,197,"数据线性可分的情况——线性SVM"],[3,198,"数据线性可分的情况——线性SVM"],[3,199,"数据线性可分的情况——线性SVM"],[3,200,"数据线性可分的情况——线性SVM"],[3,201,"数据线性可分的情况——线性SVM"],[3,202,"剧情反转｜两个捣乱点，毁掉一条分界线"],[3,203,"软间隔"],[3,204,"软间隔"],[3,205,"软间隔"],[3,206,"软间隔"],[3,207,"数据非线性可分的情况——非线性SVM"],[3,208,"数据非线性可分的情况——非线性SVM"],[3,209,"数据非线性可分的情况——非线性SVM"],[3,210,"数据非线性可分的情况——非线性SVM"],[3,211,"数据非线性可分的情况——非线性SVM"],[3,212,"支持向量机的应用"],[3,213,"应用SVM进行模式分类"],[3,214,"支持向量机设计"],[3,215,"支持向量机设计"],[3,216,"支持向量机设计"],[3,217,"支持向量机设计"],[3,218,"支持向量机设计"],[3,219,"支持向量机设计"],[3,220,"支持向量机设计"],[3,221,"贝叶斯学习"],[3,222,"朴素贝叶斯分类器"],[3,223,"贝叶斯理论"],[3,224,"贝叶斯理论"],[3,225,"贝叶斯理论"],[3,226,"课堂辩论｜检出阳性 = 患病吗？"],[3,227,"课堂辩论 · 揭晓"],[3,228,"极大似然估计"],[3,229,"朴素贝叶斯分类器的算法"],[3,230,"朴素贝叶斯分类器的算法"],[3,231,"练习题"],[3,232,"练习题解答（1）"],[3,233,"练习题解答（2）"],[3,234,"半朴素贝叶斯分类器"],[3,235,"半朴素贝叶斯分类器"],[3,236,"半朴素贝叶斯分类器"],[3,237,"半朴素贝叶斯分类器"],[3,238,"贝叶斯网络"],[3,239,"贝叶斯网络"],[3,240,"贝叶斯网络"],[3,241,"贝叶斯网络的结构"],[3,242,"贝叶斯网络的学习"],[3,243,"本篇小结"],[3,244,"思考题"],[3,245,"本篇小结"],[3,246,"欢迎提问与交流"],[4,1,"中国科学技术大学管理学院 · 2026"],[4,2,"本篇目录"],[4,3,"集成学习"],[4,4,"为什么要进行集成学习？"],[4,5,"集成学习"],[4,6,"集成学习"],[4,7,"什么是集成学习？"],[4,8,"集成学习"],[4,9,"集成学习"],[4,10,"集成学习"],[4,11,"集成学习"],[4,12,"集成学习的简单示例"],[4,13,"快问快答｜三个臭皮匠，准确率多少？"],[4,14,"快问快答 · 揭晓"],[4,15,"集成学习的分类"],[4,16,"贯序集成"],[4,17,"贯序集成"],[4,18,"Boosting"],[4,19,"Boosting"],[4,20,"Boosting"],[4,21,"AdaBoost"],[4,22,"标准AdaBoost算法"],[4,23,"Gradient Boost Decision"],[4,24,"Gradient Boost Decision"],[4,25,"并行集成"],[4,26,"Bagging"],[4,27,"Bootstrap"],[4,28,"Bagging"],[4,29,"Bagging与Boosting"],[4,30,"Bagging"],[4,31,"随机森林"],[4,32,"随机森林"],[4,33,"随机决策树生成过程"],[4,34,"随机森林与Bagging"],[4,35,"随机森林与Bagging"],[4,36,"论文阅读"],[4,37,"随机森林"],[4,38,"本章小结"],[4,39,"关联规则"],[4,40,"什么是关联？"],[4,41,"什么是关联"],[4,42,"什么是关联"],[4,43,"什么是关联"],[4,44,"02 · 关联规则"],[4,45,"关联规则的概念"],[4,46,"头脑风暴｜校园里的\"啤酒与尿布\""],[4,47,"关联规则的概念"],[4,48,"关联规则的概念"],[4,49,"关联规则的概念"],[4,50,"关联规则的概念"],[4,51,"关联规则的概念"],[4,52,"关联规则的概念"],[4,53,"关联规则的概念"],[4,54,"关联规则的概念"],[4,55,"关联规则的概念"],[4,56,"关联规则的概念"],[4,57,"关联规则的概念"],[4,58,"Apriori算法"],[4,59,"Apriori算法"],[4,60,"Apriori算法"],[4,61,"Apriori算法"],[4,62,"Apriori算法"],[4,63,"Apriori算法"],[4,64,"Apriori算法"],[4,65,"Apriori算法"],[4,66,"Apriori算法"],[4,67,"Apriori算法"],[4,68,"Apriori算法"],[4,69,"Apriori算法"],[4,70,"Apriori算法"],[4,71,"Apriori算法"],[4,72,"Apriori算法"],[4,73,"Apriori算法"],[4,74,"关联规则的概念"],[4,75,"关联规则的概念"],[4,76,"关联规则的概念"],[4,77,"关联规则的概念"],[4,78,"Apriori算法"],[4,79,"Apriori算法"],[4,80,"FP-growth算法"],[4,81,"FP-growth算法"],[4,82,"FP-growth算法"],[4,83,"FP-growth算法"],[4,84,"FP-growth算法"],[4,85,"FP-growth算法"],[4,86,"FP-growth算法"],[4,87,"FP-growth算法"],[4,88,"FP-growth算法"],[4,89,"FP-growth算法"],[4,90,"FP-growth算法"],[4,91,"FP-growth算法"],[4,92,"FP-growth算法"],[4,93,"FP-growth算法"],[4,94,"FP-growth算法"],[4,95,"FP-growth算法"],[4,96,"FP-growth算法"],[4,97,"FP-growth算法"],[4,98,"FP-growth算法"],[4,99,"本章小结"],[4,100,"聚类分析"],[4,101,"聚类和分类的区别？"],[4,102,"分类问题"],[4,103,"聚类问题"],[4,104,"聚类问题"],[4,105,"分类问题"],[4,106,"聚类的概念"],[4,107,"聚类的概念"],[4,108,"聚类的特征选择和特征变换"],[4,109,"聚类的特征选择和特征变换"],[4,110,"聚类的相似性度量"],[4,111,"聚类的相似性度量——距离计算"],[4,112,"聚类的相似性度量——距离计算"],[4,113,"聚类的相似性度量——距离计算"],[4,114,"聚类的相似性度量——距离计算"],[4,115,"聚类的相似性度量——距离计算"],[4,116,"聚类的相似性度量——距离计算"],[4,117,"聚类的相似性度量——距离计算"],[4,118,"聚类的相似性度量——相似系数"],[4,119,"聚类的相似性度量——相似系数"],[4,120,"聚类的相似性度量——相似系数"],[4,121,"聚类的相似性度量——相似系数"],[4,122,"聚类的相似性度量——相似系数"],[4,123,"聚类的相似性度量——相似系数"],[4,124,"聚类算法"],[4,125,"划分聚类算法概述"],[4,126,"划分聚类算法概述"],[4,127,"K-Means算法 —— 思想"],[4,128,"K-Means算法"],[4,129,"K-Means算法"],[4,130,"K-Means算法"],[4,131,"K-Means算法"],[4,132,"K-Means算法"],[4,133,"K-Means算法"],[4,134,"剧情反转｜同一算法，两次结果不一样？"],[4,135,"K-Means算法"],[4,136,"K-Means算法"],[4,137,"K-Means算法"],[4,138,"K-Means算法"],[4,139,"K-Means算法"],[4,140,"K-Means算法"],[4,141,"K-Means算法"],[4,142,"K-Means算法"],[4,143,"K-Means算法"],[4,144,"例题-K means"],[4,149,"K-Means算法 —— 优缺点"],[4,150,"层次聚类算法 —— 概述"],[4,151,"层次聚类算法 —— 概述"],[4,152,"层次聚类算法 —— 相似性计算"],[4,153,"层次聚类算法 —— 相似性计算"],[4,154,"层次聚类算法 —— 相似性计算"],[4,155,"层次聚类算法 —— AGNES"],[4,156,"层次聚类算法 —— AGNES"],[4,157,"层次聚类算法 —— DIANA"],[4,158,"层次聚类算法 —— DIANA"],[4,159,"密度聚类算法概述"],[4,160,"DBSCAN算法 —— 密度定义"],[4,161,"DBSCAN算法 —— 密度定义"],[4,162,"DBSCAN算法 —— 密度定义"],[4,163,"DBSCAN算法 —— 思想"],[4,164,"DBSCAN算法"],[4,165,"DBSCAN算法 —— 优缺点"],[4,166,"论文阅读"],[4,167,"本章小结"],[4,168,"欢迎提问与交流"],[5,1,"中国科学技术大学管理学院 · 2026"],[5,2,"本篇目录"],[5,3,"人工神经网络"],[5,4,"学习过的知识"],[5,5,"学习过的知识"],[5,6,"学习过的知识"],[5,7,"人类是怎么决策的？"],[5,8,"人类的思考过程"],[5,9,"人类的思考过程"],[5,10,"人类的思考过程"],[5,11,"人类的思考过程"],[5,12,"人类的思考过程"],[5,13,"人类的思考过程"],[5,14,"人类的思考过程"],[5,15,"人类的思考过程"],[5,16,"从生物神经网络开始"],[5,17,"从生物神经网络开始"],[5,18,"从生物神经网络开始"],[5,19,"能否模仿人的神经网络构造建立学习器？"],[5,20,"感知器"],[5,21,"感知器"],[5,22,"课堂互动｜用感知器决定\"选不选这门课\""],[5,23,"激活函数"],[5,24,"激活函数"],[5,25,"激活函数"],[5,26,"感知器的学习过程"],[5,27,"感知器的学习过程"],[5,28,"目标函数"],[5,29,"梯度下降优化算法"],[5,30,"多层神经网络"],[5,31,"多层神经网络"],[5,32,"多层神经网络"],[5,33,"反向传播"],[5,34,"应用反向传播计算前馈神经网络"],[5,35,"反向传播与梯度下降法的联系"],[5,36,"反向传播与梯度下降"],[5,37,"反向传播与梯度下降"],[5,38,"其它形式的神经网络"],[5,39,"其它形式的神经网络"],[5,40,"其它形式的神经网络"],[5,41,"其它形式的神经网络"],[5,42,"其它形式的神经网络"],[5,43,"本章小结"],[5,44,"深度学习基础"],[5,45,"深度学习概述"],[5,46,"深度学习的主要过程"],[5,47,"深度学习的主要过程"],[5,48,"深度学习方法"],[5,49,"卷积神经网络"],[5,50,"卷积层"],[5,51,"局部连接"],[5,52,"权值共享"],[5,53,"卷积操作"],[5,54,"卷积操作"],[5,55,"快问快答｜卷积之后，还剩几乘几？"],[5,56,"快问快答 · 揭晓"],[5,57,"降采样层"],[5,58,"降采样层"],[5,59,"降采样层"],[5,60,"降采样层"],[5,61,"降采样层"],[5,62,"降采样层"],[5,63,"卷积神经网络中的反向传播"],[5,64,"卷积神经网络"],[5,65,"深度学习方法"],[5,66,"循环神经网络"],[5,67,"循环神经网络"],[5,68,"长短期记忆网络"],[5,69,"长短期记忆网络"],[5,70,"长短期记忆网络"],[5,71,"长短期记忆网络"],[5,72,"长短期记忆网络"],[5,73,"长短期记忆网络"],[5,74,"长短期记忆网络"],[5,75,"长短期记忆网络"],[5,76,"长短期记忆网络"],[5,77,"长短期记忆网络"],[5,78,"长短期记忆网络"],[5,79,"深度学习方法"],[5,80,"递归神经网络"],[5,81,"递归神经网络"],[5,82,"图神经网络"],[5,83,"图神经网络"],[5,84,"图神经网络"],[5,85,"图卷积网络"],[5,86,"生成对抗网络"],[5,87,"生成对抗网络"],[5,88,"生成对抗网络"],[5,89,"生成对抗网络"],[5,90,"本章小结"],[5,91,"文章阅读"],[5,92,"文章阅读"],[5,93,"欢迎提问与交流"]];
+const COURSE = [
+  '第0章 绪论', '第1篇 数据基础与预处理', '第2篇 数据提炼与优化（完整）',
+  '第3篇 分类技术与决策应用', '第4篇 用户行为挖掘与分析', '第5篇 智能学习与分析',
+  '第六单元 推荐技术与实践', '第七单元 商业分析方法与实践'
+];
+const slide = (chapter, pages, title) => ({ label: COURSE[chapter] + ' · 幻灯片 ' + pages, title });
+const syllabus = (unit) => ({ label: '教学大纲 · 第三节', title: COURSE[unit] });
+const book = (chapter, title) => ({ label: '教材《大数据智能分析理论与方法》· 第' + chapter + '章', title });
+const paper = (title) => ({ label: '课程论文阅读', title });
+
+const TOPICS = [
+  ['课程内容', ['课程内容','课程目录','有哪些章节','学什么','教学大纲','全课程','课程介绍','课程主要','课程大纲'], '这门课按分析流程展开，共七个单元：数据基础与预处理、数据提炼与优化、分类技术与决策应用、用户行为挖掘与分析、智能学习与分析、推荐技术与实践、商业分析方法与实践。前两单元准备数据和特征，中间三个单元建立和理解模型，最后两个单元进入推荐与商业场景。', [{label:'教学大纲 · 第三节',title:'教学内容及基本要求'}]],
+  ['成绩与考核', ['考核','成绩','评分','学分','学时','汇报占比','大作业占比'], '教学大纲写明课程为 2 学分、40 学时。考核比例存在版本差异：大纲第五节写的是平时 30%、大作业 30%、论文汇报 40%；绪论课件列的是平时 30 分、论文汇报 30 分、大作业 40 分。正式提交请以任课教师发布的当期通知为准。', [{label:'教学大纲 · 第五节',title:'考核方式与成绩评定办法'},slide(0,'11','课程安排 · 考核方式')]],
+  ['大数据智能分析', ['大数据分析','大数据智能分析','分析流程','大数据特征','大数据的特征','4v','5v','大数据是什么'], '课程关注从原始数据到管理决策：先明确业务问题并准备数据，再清洗、变换与提取特征，然后建立模型、检验结果，最后解释其业务意义。大数据场景通常同时面临规模、数据类型和产生速度方面的挑战。', [slide(0,'4–6','课程定位与学习目标'),slide(1,'2–3','预处理学习目标与目录')]],
+  ['数据预处理', ['数据预处理','数据准备','数据清洗','缺失数据','缺失值','异常值','噪声','重复数据'], '数据预处理包含清洗、集成、变换和归约。清洗时，应先检查缺失、异常和重复的来源，再选择处理方式。缺失值可以删除、按统计量填补或建模估计，选择取决于它为何缺失以及后续用途。异常值则要先区分记录错误和真实的极端样本。', [slide(1,'20–24','数据清洗与常见数据问题'),book('1','常规数据预处理')]],
+  ['数据集成与归约', ['数据集成','数据归约','数据规约','数量归约','数据联邦','数据变换'], '数据集成解决来自不同来源的数据怎样合并，包括字段含义、编码与重复记录的对齐。数据变换使数据适合分析。数据归约减少表示规模，可以减少变量维度，也可以保留变量而用抽样、直方图或模型压缩记录。', [slide(1,'2–3','预处理方法概览'),book('1','常规数据预处理')]],
+  ['标准化', ['标准化','归一化','zscore','minmax','超立方体','量纲','特征缩放','总和标准化'], '标准化减少特征单位和取值范围的差异。Min-Max 用 (x−最小值)/(最大值−最小值) 缩放；Z-score 用 (x−均值)/标准差，使变量处于可比尺度。用于模型评估时，先从训练集估计这些统计量，再用同一组参数变换测试集。', [slide(1,'57–63','超立方体、Z-score 与总和标准化')]],
+  ['主成分分析（PCA）', ['主成分分析','主成分','pca','贡献率','数据降维','特征值','协方差矩阵','载荷'], 'PCA 寻找相互正交的投影方向。第一主成分使投影后的样本方差最大，后续主成分在与已有方向正交的约束下继续解释方差。实际计算通常先中心化，量纲差异较大时考虑标准化，再对协方差或相关矩阵分解，按累计解释方差选择保留维数。', [slide(2,'21–34','PCA 思想、推导与实践流程'),book('2','数据降维')]],
+  ['特征选择', ['特征选择','过滤式','包裹式','嵌入式','特征工程','relief','正则化','lasso'], '特征选择保留原变量的子集。过滤式先用相关性等指标评价变量；包裹式通过训练和验证模型来比较候选子集；嵌入式在模型训练中完成选择，例如使用可能产生零系数的 L1 正则化。PCA 则构造由原变量组合而成的新变量。', [slide(2,'110、145、153–159','三类特征选择方法'),book('3','特征选择')]],
+  ['分类与回归', ['分类和回归','分类与回归','回归和分类','回归与分类','分类是什么','回归是什么','线性回归','模型评估','监督学习'], '分类预测离散类别，例如客户是否流失；回归预测数值，例如下月消费金额。两者均可使用带标签样本训练。评估前先确认目标变量的类型，再选择相应指标，如分类的准确率或 F1，以及回归的 MAE 或 RMSE。', [slide(3,'243','分类任务与主要方法'),slide(1,'2–3','线性回归与数量归约')]],
+  ['决策树', ['决策树','信息增益','基尼','剪枝','id3','c45','cart','熵'], '决策树从根节点开始逐层划分数据。ID3 常用信息增益，C4.5 用增益率，分类 CART 常用基尼不纯度选择划分。树过深容易记住训练集偶然规律，剪枝通过减少分支改善泛化。', [slide(3,'43–45、243','划分指标和决策树小结'),book('4','决策树')]],
+  ['K 近邻（KNN）', ['knn','k近邻','k最近邻','最近邻','近邻投票','多数表决','k值','欧氏距离','曼哈顿距离','kd树'], 'KNN 分类先计算待预测样本与各训练样本的距离，再按距离选取最近的 k 个样本，最后按各类别的票数作预测。k 太小容易受噪声影响，k 太大会把较远、可能属于其他类别的点也纳入。特征量纲悬殊时，先考虑标准化。', [slide(3,'137–147','K 近邻的流程、距离、k 值和投票'),book('5','K 近邻学习')]],
+  ['支持向量机（SVM）', ['svm','支持向量机','最大间隔','核函数','核技巧','软间隔'], 'SVM 寻找能将不同类别隔开、且间隔尽量大的超平面。靠近分界面的训练点构成支持向量。软间隔允许部分错误或间隔违反；核函数可在隐式特征空间中构造非线性分类边界。', [slide(3,'182–190、243','支持向量机基本思想'),book('6','支持向量机')]],
+  ['朴素贝叶斯', ['贝叶斯','先验','后验','条件独立','似然','拉普拉斯平滑'], '朴素贝叶斯对每类比较先验概率与特征似然的乘积，选后验概率最大的类。关键假设是给定类别时，各特征条件独立。这个假设简化了估计，但特征高度相关时可能重复计入证据。', [slide(3,'222–230','贝叶斯理论与朴素贝叶斯算法'),book('7','贝叶斯学习')]],
+  ['集成学习与随机森林', ['集成学习','随机森林','bagging','boosting','adaboost','gbdt','弱学习器'], 'Bagging 对训练样本做有放回抽样，分别训练多个学习器再聚合，主要有助于降低方差。随机森林还在每次划分时随机限制可选特征，使树之间差异更大。Boosting 按顺序训练，后续学习器着重改善前面模型的残留误差。', [slide(4,'8–12、31–35','集成学习框架与随机森林'),paper('基于随机森林的民俗体育对身体指标影响评估方法')]],
+  ['关联规则与 Apriori', ['关联规则','apriori','支持度','置信度','提升度','频繁项集','fpgrowth','购物篮'], '对规则 A→B，支持度是同时包含 A 与 B 的交易占比，置信度是在包含 A 的交易中也包含 B 的比例，提升度是置信度除以 B 的总体出现率。Apriori 先找频繁项集，再生成规则；一个项集不频繁时，包含它的更大项集也不可能频繁。', [slide(4,'47–50、58–62','关联规则指标与 Apriori'),book('9','关联规则')]],
+  ['聚类与 K-Means', ['聚类','kmeans','k均值','质心','簇中心','肘部法','层次聚类'], '聚类尝试从没有类别标签的样本中识别群组。K-Means 先给定 k 个中心，循环将样本分到最近中心，再用簇内均值更新中心，直到变化足够小。结果可能受初始中心、特征尺度与异常值影响。', [slide(4,'127–130、149','K-Means 的思想、流程与优缺点'),paper('基于弹幕情感分析和聚类算法的视频用户群体分类')]],
+  ['DBSCAN', ['dbscan','密度聚类','密度可达','核心点','边界点','minpts','eps'], 'DBSCAN 用邻域半径和最少点数识别高密度区域，从核心点扩展成簇。它能找出不规则形状的簇，并可把稀疏点标为噪声；不同群组密度差异较大时，一组参数可能难以同时适用。', [slide(4,'160–165','DBSCAN 密度定义、算法与优缺点')]],
+  ['人工神经网络', ['神经网络','感知器','感知机','激活函数','反向传播','梯度下降','深度学习'], '神经网络通过多层可学习变换建立输入到输出的映射，激活函数为网络引入非线性。训练时先前向计算输出和损失，再用反向传播按链式法则计算权重梯度，最后由梯度下降或其他优化方法更新参数。', [slide(5,'20、33–37','感知器、反向传播与梯度下降'),book('11','人工神经网络')]],
+  ['CNN、RNN 与 LSTM', ['cnn','rnn','lstm','卷积神经网络','循环神经网络','长短期记忆','卷积层','池化层'], 'CNN 通过共享卷积核识别局部结构，常用于图像等有空间布局的数据。RNN 传递隐藏状态，适合有先后关系的序列。LSTM 是 RNN 的一种，通过门控决定保留、写入和输出哪些信息，帮助学习较长的依赖。', [slide(5,'49、66、72','CNN、RNN 和长短期记忆网络'),book('12','深度学习')]],
+  ['生成对抗网络与图神经网络', ['gan','gnn','生成对抗','生成器','判别器','图神经网络'], 'GAN 由生成器和判别器组成，生成器尝试产出接近真实数据的样本，判别器尝试区分样本来源。图神经网络面向具有节点与边的图结构，典型做法是聚合邻接节点的信息以更新节点表示。', [slide(5,'83、89','图神经网络与生成对抗网络')]],
+  ['推荐系统与协同过滤', ['推荐','协同过滤','冷启动','个性化','相似用户','相似物品','组合定价'], '基于内容的推荐按物品属性与用户偏好匹配；协同过滤则利用用户与物品的历史交互寻找相似用户或相似物品。新用户或新物品缺少交互时，可先借助内容信息、明确偏好或流行度完成初始推荐。', [syllabus(6),slide(0,'77–79','推荐技术、基于内容与协同过滤'),book('13','推荐系统'),paper('A Data-Driven Approach to Personalized Bundle Pricing and Recommendation')]],
+  ['商业分析与广告点击率', ['商业分析','点击率','ctr','广告预测','广告投放','营销分析','转化率','商业案例'], '商业分析应从决策问题和评价指标出发。广告点击率是点击次数与曝光次数之比；预测任务通常以每次曝光是否被点击为标签，结合用户、广告和场景特征估计点击概率，再用合适的数据切分与指标验证。关联规则也可用于分析共同购买行为。', [syllabus(7),book('14','广告点击率预测')]],
+  ['游戏运营与用户参与', ['游戏运营','游戏数据','玩家参与','玩家留存','玩家活跃','隐马尔可夫','hmm','flowofthegame'], '游戏运营分析可用登录、进度和重复游玩等行为理解玩家参与。课程阅读中的隐藏马尔可夫模型把参与程度视为不可直接观测、可在时段间变化的状态，再由观测行为推断状态及转移。它适合解释动态变化，但结果依赖于模型设定与观察数据。', [syllabus(7),book('16','游戏运营中的数据挖掘'),paper('Flow of the Game: A Hidden Markov Model of Player Engagement in Online Mobile Games')]]
+];
+
+const normalize = (text) => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const knnRefs = [slide(3, '137–147', 'K 近邻预测流程与多数投票'), book('5', 'K 近邻学习')];
+
+function evaluateExercise(text) {
+  const stepText = text.normalize('NFKC');
+  const distances = new Map(Array.from(stepText.matchAll(/\b([AB][12])\s*(?:=|为|[:：])\s*(√\s*2|1[.]\d+|\d+(?:\.\d+)?)/gi),
+    ([, point, value]) => [point.toUpperCase(), value.includes('√') ? Math.SQRT2 : Number(value)]));
+  const reference = new Map([['A1', 1], ['A2', Math.SQRT2], ['B1', Math.SQRT2], ['B2', 2]]);
+  const correct = [];
+  const review = [];
+  if (distances.size) {
+    const wrong = Array.from(distances).filter(([point, result]) => Math.abs(reference.get(point) - result) > .015);
+    if (wrong.length < distances.size) correct.push(wrong.length || distances.size < 4 ? '你列出的部分距离正确。' : '四个欧氏距离都算对了。');
+    if (wrong.length) review.push('重算 ' + wrong.map(([point]) => point).join('、') + ' 的距离。Q 到 A1、A2、B1、B2 的距离依次是 1、√2、√2、2。');
+  }
+  const neighborLine = stepText.match(/(?:最近的?(?:三|3|k)个点|近邻(?:样本)?(?:是|为|有|包括)?)[^。！？\n]{0,55}/i)?.[0];
+  const neighbors = [...new Set((neighborLine?.match(/[AB][12]/gi) ?? []).map((point) => point.toUpperCase()))];
+  if (neighbors.length === 3) {
+    if (['A1','A2','B1'].every((point) => neighbors.includes(point))) correct.push('三个近邻都找对了。');
+    else review.push('按距离升序选 A1、A2、B1。A2 与 B1 等距，且都在前三。');
+  }
+  const predicted = Array.from(stepText.matchAll(/(?:判(?:定|为|成|类)?|归(?:为|入)?|预测(?:为|是)?|(?:结论|类别|结果)\s*(?:为|是|[：:＝=]))\s*(?:Q\s*(?:为|是)?\s*)?([AB])\s*类/gi)).at(-1)?.[1]?.toUpperCase();
+  if (predicted === 'A') correct.push('预测 A 类正确。');
+  if (predicted === 'B') review.push('最后一步用多数投票。A1、A2 投 A，B1 投 B，Q 应判为 A 类。');
+  if (!predicted) review.push('补上投票数及最终类别。这个练习中 A 得 2 票，B 得 1 票。');
+  const parts = [];
+  if (correct.length) parts.push(['做对的地方', correct.join('')]);
+  parts.push(['需要检查的地方', review.length ? review.join('') : '可以在结论里写出 A 类 2 票、B 类 1 票，说明为何判为 A。']);
+  parts.push(['建议复习', '先看课件中「预测算法」与「分类决策规则」，再试着把 k 改成 1，比较这道题的结果。']);
+  return { parts, sources: knnRefs };
+}
+
+function answer(question, scope) {
+  if (scope === 'knn-exercise') return evaluateExercise(question);
+  const text = normalize(question);
+  if ((text.match(/[ab][12]/g) ?? []).length >= 2 && /最近|判|距离|投票/.test(text)) return evaluateExercise(question);
+
+  const scored = TOPICS.map((topic) => {
+    const matches = topic[1].map(normalize).filter((alias) => text.includes(alias));
+    return { topic, score: Math.max(0, ...matches.map((alias) => alias.length)) };
+  }).filter(({score}) => score > 0).sort((a, b) => b.score - a.score);
+  if (scored.length) {
+    const compare = /区别|差别|比较|对比|不同|一样|和.*都|联系/.test(question);
+    const hits = scored.slice(0, compare ? 2 : 1).map(({topic}) => topic);
+    const sources = [...new Map(hits.flatMap((hit) => hit[3]).map((source) => [source.label + source.title, source])).values()];
+    return { parts: hits.map(([title, , summary]) => [title, summary]), sources };
+  }
+  const clean = normalize(question.replace(/请问|请介绍|能不能|什么是|的原理|是什么意思|怎么做|解释一下|介绍一下|详细介绍|的定义|是什么|有什么用/g, ''));
+  const slides = clean.length >= 3 ? SLIDE_TITLES.filter(([, , title]) => normalize(title).includes(clean)).slice(0, 3) : [];
+  if (slides.length) return {
+    parts: [['找到相关课件', '下面这些页包含你问到的主题。你可以补上一段题目、公式或具体疑问，我可以进一步定位。']],
+    sources: slides.map(([section, page, title]) => slide(section, page, title))
+  };
+  return { parts: [['需要更多信息', '目前没有匹配到明确的课程依据。可以补充章节名、算法名或题目条件，例如「PCA 怎样选主成分？」或「Apriori 的支持度怎么算？」。']], sources: [] };
+}
+
+
+
+const log = document.querySelector('#log');
+const entry = document.querySelector('#entry');
+const example = '我先用欧氏距离计算 Q 到各训练点的距离，得到 A1 = 1，A2 = √2，B1 = √2，B2 = 2。\n最近的三个点是 A1、A2、B1。B1 在这三个点里，所以我把 Q 判为 B 类。';
+const send = document.querySelector('.send');
+const note = document.querySelector('#note');
+let exerciseScope = false;
+let requestController;
+
+function bubble(role, value) {
+  const message = document.createElement('div');
+  message.className = 'message ' + role;
+  if (role === 'assistant') {
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = '助';
+    avatar.setAttribute('aria-label', '答疑助手');
+    message.append(avatar);
+  }
+  const content = document.createElement('div');
+  content.className = 'bubble';
+  if (typeof value === 'string') {
+    content.textContent = value;
+  } else {
+    content.classList.add('feedback');
+    for (const [heading, description] of value.parts) {
+      const row = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = heading;
+      row.append(title, document.createTextNode(description));
+      content.append(row);
+    }
+    if (value.sources.length) {
+      const refs = document.createElement('div');
+      refs.className = 'references';
+      const label = document.createElement('strong');
+      label.textContent = '参考资料';
+      const items = document.createElement('ul');
+      for (const source of value.sources) {
+        const item = document.createElement('li');
+        item.textContent = source.label + ' · ' + source.title;
+        items.append(item);
+      }
+      refs.append(label, items);
+      content.append(refs);
+    }
+  }
+  message.append(content);
+  log.append(message);
+}
+
+function reset() {
+  log.replaceChildren();
+  bubble('assistant', '你好！你可以问我这门课的知识点，也可以从右侧的 KNN 练习试用步骤点评。回答会附上找到的课件、教材章节或阅读材料。');
+  log.scrollTop = 0;
+}
+
+document.querySelector('#form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const question = entry.value.trim();
+  if (requestController || !question) { entry.focus(); return; }
+  const controller = new AbortController();
+  requestController = controller;
+  const scope = exerciseScope ? 'knn-exercise' : 'course';
+  exerciseScope = false;
+  send.disabled = true;
+  note.textContent = '正在查找课程依据…';
+  bubble('student', question);
+  entry.value = '';
+  log.scrollTop = log.scrollHeight;
+  try {
+    const data = answer(question, scope);
+    if (requestController === controller) bubble('assistant', data);
+  } catch {
+    if (requestController === controller) {
+      bubble('assistant', '暂时无法取得答复，请重新发送。');
+      if (!entry.value) { entry.value = question; exerciseScope = scope === 'knn-exercise'; }
+    }
+  } finally {
+    if (requestController === controller) {
+      requestController = undefined;
+      send.disabled = false;
+      note.textContent = '依据课程资料检索答疑。需要核对算式时，请贴上完整步骤。';
+      log.scrollTop = log.scrollHeight;
+      entry.focus();
+    }
+  }
+});
+entry.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+    event.preventDefault();
+    document.querySelector('#form').requestSubmit();
+  }
+});
+document.querySelector('#sample').onclick = () => { exerciseScope = true; entry.value = example; entry.focus(); };
+for (const button of document.querySelectorAll('[data-question]')) {
+  button.onclick = () => { exerciseScope = false; entry.value = button.dataset.question; entry.focus(); };
+}
+document.querySelector('#reset').onclick = () => {
+  requestController?.abort();
+  requestController = undefined;
+  exerciseScope = false;
+  send.disabled = false;
+  note.textContent = '依据课程资料检索答疑。需要核对算式时，请贴上完整步骤。';
+  entry.value = '';
+  reset();
+  entry.focus();
+};
+reset();
+
+const ctx = document.querySelector('#plot').getContext('2d');
+ctx.scale(2, 2);
+const mapX = (value) => 45 + (value - 1) * 39;
+const mapY = (value) => 140 - (value - 1) * 29;
+ctx.strokeStyle = '#d9e5d7';
+ctx.fillStyle = '#52645a';
+ctx.font = '11px system-ui';
+for (let x = 1; x <= 6; x++) {
+  ctx.beginPath(); ctx.moveTo(mapX(x), 24); ctx.lineTo(mapX(x), 140); ctx.stroke();
+  ctx.fillText(x, mapX(x) - 3, 155);
+}
+for (let y = 1; y <= 5; y++) {
+  ctx.beginPath(); ctx.moveTo(45, mapY(y)); ctx.lineTo(240, mapY(y)); ctx.stroke();
+  ctx.fillText(y, 29, mapY(y) + 4);
+}
+for (const [label, x, y, color] of [['A1',2,3,'#257150'],['A2',2,2,'#257150'],['B1',4,2,'#ab582b'],['B2',5,3,'#ab582b'],['Q',3,3,'#23392f']]) {
+  ctx.beginPath();
+  ctx.arc(mapX(x), mapY(y), 5, 0, Math.PI * 2);
+  ctx.fillStyle = label === 'Q' ? '#fff' : color;
+  ctx.fill();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.font = 'bold 12px system-ui';
+  ctx.fillText(label, mapX(x) - 7, mapY(y) - 10);
+}
+</script>
+</body>
+</html>
